@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنقاذ بلس | مركز الصيانة والإنقاذ السريع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --primary: #ff5a1f;
+      --primary-dark: #d9430f;
+      --primary-soft: rgba(255, 90, 31, 0.12);
+      --secondary: #0f172a;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --info: #2563eb;
+      --info-soft: rgba(37, 99, 235, 0.12);
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --shadow-primary: 0 12px 24px rgba(255, 90, 31, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #fff1eb 0%, var(--bg) 45%, #eef2f6 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 12px 32px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg);
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+      border: 6px solid #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 820px;
+      position: relative;
+    }
+
+    .top-bar {
+      background: var(--surface);
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-greet {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--success-soft);
+      color: #047857;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .content {
+      flex: 1;
+      padding: 16px;
+      padding-bottom: 92px;
+      overflow-y: auto;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ff6b2b 0%, #ea3c00 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-primary);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      top: -45px;
+      left: -40px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      opacity: 0.92;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .issue-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: right;
+    }
+
+    .issue-btn.selected {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .dispatch-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .priority-toggle {
+      background: rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .priority-toggle.urgent {
+      background: #fef08a;
+      color: #7f1d1d;
+      border-color: #fef08a;
+    }
+
+    .dispatch-cta {
+      flex: 1;
+      background: var(--secondary);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.28);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .dispatch-cta:active {
+      transform: scale(0.98);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .section-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .active-mission-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mission-id {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .mission-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .mission-loc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .eta-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      text-align: center;
+      min-width: 78px;
+    }
+
+    .eta-num {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .eta-label {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 14px 0;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+
+    .step.done .step-bar {
+      background: var(--success);
+    }
+
+    .step.current .step-bar {
+      background: var(--primary);
+    }
+
+    .step-text {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .step.done .step-text,
+    .step.current .step-text {
+      color: var(--secondary);
+    }
+
+    .mission-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-soft {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--secondary);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-soft:hover {
+      background: #eef2f6;
+    }
+
+    .btn-primary-sm {
+      flex: 1.3;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-primary-sm:hover {
+      background: var(--primary-dark);
+    }
+
+    .team-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .team-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .team-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--info-soft);
+      color: var(--info);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .team-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .team-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .badge-avail {
+      background: var(--success-soft);
+      color: #047857;
+    }
+
+    .badge-busy {
+      background: var(--warning-soft);
+      color: #b45309;
+    }
+
+    .assign-btn {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .assign-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .map-box {
+      background: linear-gradient(160deg, #e0f2fe 0%, #f1f5f9 55%, #dcfce7 100%);
+      border-radius: var(--radius-xl);
+      height: 290px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .road-h {
+      position: absolute;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      width: 100%;
+      top: 48%;
+      transform: translateY(-50%);
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.25);
+    }
+
+    .road-v {
+      position: absolute;
+      width: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      height: 100%;
+      left: 52%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.25);
+    }
+
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.5s ease;
+      z-index: 3;
+    }
+
+    .pin-bubble {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    .pin-hq .pin-bubble {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .pin-incident .pin-bubble {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .pin-unit .pin-bubble {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tele-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tele-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .tele-lbl {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .bay-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .bay-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #fb923c);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 12.5px;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+    }
+
+    .log-title {
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .log-time {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 10px 12px;
+      z-index: 25;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 12px;
+      transition: 0.15s;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--secondary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <div class="brand-greet">مركز الفجر الميكانيكي • وردية الصباح</div>
+        <div class="brand-title">
+          <span>إنقاذ بلس</span>
+          <span class="brand-badge">DISPATCH v2.4</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>المركز نشط</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Screen 1: Quick Rescue Dispatch -->
+      <section id="screen-dispatch" class="screen active">
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="hero-tag">استجابة فورية للميدان</span>
+            <span class="hero-tag" id="selected-issue-label">بطارية / كهرباء</span>
+          </div>
+          <div class="hero-title">طلب دعم إنقاذ سريع</div>
+          <div class="hero-sub">اختر نوع العطل وحدد الأولوية لتوجيه أقرب وحدة إنقاذ مجهزة</div>
+
+          <div class="issue-grid" id="issue-grid">
+            <button type="button" class="issue-btn selected" data-issue="بطارية / كهرباء">⚡ بطارية وكهرباء</button>
+            <button type="button" class="issue-btn" data-issue="كاوتش / عفشة">🛞 كاوتش وعفشة</button>
+            <button type="button" class="issue-btn" data-issue="سخونة محرك">🌡️ سخونة محرك</button>
+            <button type="button" class="issue-btn" data-issue="ونش سحب للورشة">🚛 سحب للورشة</button>
+          </div>
+
+          <div class="dispatch-row">
+            <button type="button" id="priority-btn" class="priority-toggle">أولوية: عادي</button>
+            <button type="button" id="dispatch-btn" class="dispatch-cta">
+              <span>إرسال أقرب فريق</span>
+              <span>←</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">البلاغ الجاري متابعته</span>
+          <span class="section-meta" id="mission-priority-tag">أولوية عادية</span>
+        </div>
+
+        <div class="card" id="active-mission-card">
+          <div class="active-mission-top">
+            <div>
+              <span class="mission-id" id="mission-code">بلاغ #INQ-409</span>
+              <div class="mission-title" id="mission-issue">بطارية / كهرباء — تويوتا كورولا</div>
+              <div class="mission-loc" id="mission-loc">طريق دمياط السريع • كم 14</div>
+            </div>
+            <div class="eta-box">
+              <div class="eta-num" id="mission-eta">7 د</div>
+              <div class="eta-label">وصول متوقع</div>
+            </div>
+          </div>
+
+          <div class="stepper" id="mission-stepper">
+            <div class="step done"><div class="step-bar"></div><div class="step-text">استلام</div></div>
+            <div class="step current"><div class="step-bar"></div><div class="step-text">في الطريق</div></div>
+            <div class="step"><div class="step-bar"></div><div class="step-text">بالموقع</div></div>
+            <div class="step"><div class="step-bar"></div><div class="step-text">تم الحل</div></div>
+          </div>
+
+          <div class="mission-actions">
+            <button type="button" class="btn-soft" id="advance-step-btn">تحديث الحالة</button>
+            <button type="button" class="btn-primary-sm" id="tow-workshop-btn">سحب للورشة 🏭</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">فرق الإنقاذ الميدانية</span>
+          <span class="section-meta">2 متاح • 1 في مهمة</span>
+        </div>
+
+        <div id="teams-list"></div>
+      </section>
+
+      <!-- Screen 2: Live Map & Telemetry -->
+      <section id="screen-map" class="screen">
+        <div class="section-header" style="margin-top: 0;">
+          <span class="section-title">التتبع المباشر للوحدات (GPS + ESP32)</span>
+          <span class="section-meta">تحديث لحظي</span>
+        </div>
+
+        <div class="map-box">
+          <div class="road-h"></div>
+          <div class="road-v"></div>
+
+          <div class="pin pin-hq" style="top: 76%; left: 24%;">
+            <div class="pin-bubble">🏭 مركز الفجر</div>
+          </div>
+
+          <div class="pin pin-incident" style="top: 26%; left: 74%;">
+            <div class="pin-bubble">🚨 موقع العطل</div>
+          </div>
+
+          <div class="pin pin-unit" id="moving-unit-pin" style="top: 52%; left: 48%;">
+            <div class="pin-bubble" id="moving-unit-label">🚐 وحدة 01 • 68 كم/س</div>
+          </div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="tele-card">
+            <div class="tele-val" id="tele-speed">68 كم/س</div>
+            <div class="tele-lbl">سرعة الوحدة</div>
+          </div>
+          <div class="tele-card">
+            <div class="tele-val" id="tele-coolant">89 °C</div>
+            <div class="tele-lbl">حرارة OBD-II</div>
+          </div>
+          <div class="tele-card">
+            <div class="tele-val" id="tele-batt">13.8 V</div>
+            <div class="tele-lbl">جهد البطارية</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 6px;">حالة الربط اللاسلكي</div>
+          <p style="font-size: 12.5px; color: var(--muted); line-height: 1.6;">
+            الوحدة الميدانية متصلة عبر بروتوكول MQTT مع إرسال إحداثيات GPS كل ثانيتين وقراءات تشخيص الأعطال المبدئية للمركز.
+          </p>
+        </div>
+      </section>
+
+      <!-- Screen 3: Workshop & Logs -->
+      <section id="screen-workshop" class="screen">
+        <div class="section-header" style="margin-top: 0;">
+          <span class="section-title">قائمة انتظار الصيانة بالمركز</span>
+          <span class="section-meta" id="bay-count">2 سيارة بالورشة</span>
+        </div>
+
+        <div class="card" id="workshop-bays"></div>
+
+        <div class="section-header">
+          <span class="section-title">سجل البلاغات والعمليات</span>
+          <span class="section-meta">اليوم</span>
+        </div>
+
+        <div class="card" id="logs-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-target="screen-dispatch">
+        <span class="nav-icon">🚨</span>
+        <span>الإنقاذ السريع</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="screen-map">
+        <span class="nav-icon">📍</span>
+        <span>الخريطة والفرق</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="screen-workshop">
+        <span class="nav-icon">🔧</span>
+        <span>الورشة والسجل</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      selectedIssue: 'بطارية / كهرباء',
+      isUrgent: false,
+      stepIndex: 1,
+      etaMinutes: 7,
+      missionCode: 'INQ-409',
+      missionVehicle: 'تويوتا كورولا',
+      missionLoc: 'طريق دمياط السريع • كم 14',
+      teams: [
+        { id: 1, name: 'فريق الصقر #01', role: 'كهرباء وتشخيص سريع', dist: '3.2 كم', avail: true, avatar: '⚡' },
+        { id: 2, name: 'فريق البرق #02', role: 'كاوتش وعفشة ميدانية', dist: '5.8 كم', avail: true, avatar: '🛞' },
+        { id: 3, name: 'ونش المركز #03', role: 'سحب ورفع ثقيل', dist: 'في مهمة', avail: false, avatar: '🚛' }
+      ],
+      bays: [
+        { car: 'هيونداي إلنترا', task: 'مراجعة دورة التبريد والردياتير', progress: 75 },
+        { car: 'كيا سبورتاج', task: 'فحص حساس الكرنك والضفيرة', progress: 40 }
+      ],
+      logs: [
+        { title: 'إرسال وحدة #01 لبلاغ بطارية', time: 'منذ 8 دقائق' },
+        { title: 'دخول كيا سبورتاج لحارة الصيانة #2', time: 'منذ 35 دقيقة' },
+        { title: 'إغلاق بلاغ كاوتش بنجاح (#INQ-404)', time: 'اليوم • 09:15 ص' }
+      ]
+    };
+
+    const stepsLabels = ['استلام', 'في الطريق', 'بالموقع', 'تم الحل'];
+    const locationsPool = [
+      { car: 'نيسان صني', loc: 'المحور الشرقي • أمام المنطقة الصناعية' },
+      { car: 'هيونداي أكسنت', loc: 'طريق المنصورة الجديد • مدخل المدينة' },
+      { car: 'شيفروليه أوبترا', loc: 'الدائري الإقليمي • مخرج المركز' }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function addLog(title) {
+      state.logs.unshift({ title, time: 'الآن' });
+      renderWorkshopAndLogs();
+    }
+
+    function renderMission() {
+      document.getElementById('mission-code').textContent = `بلاغ #${state.missionCode}`;
+      document.getElementById('mission-issue').textContent = `${state.selectedIssue} — ${state.missionVehicle}`;
+      document.getElementById('mission-loc').textContent = state.missionLoc;
+      document.getElementById('mission-eta').textContent = state.stepIndex >= 2 ? 'وصل' : `${state.etaMinutes} د`;
+
+      const pTag = document.getElementById('mission-priority-tag');
+      pTag.textContent = state.isUrgent ? '🚨 أولوية طوارئ' : 'أولوية عادية';
+      pTag.style.color = state.isUrgent ? '#dc2626' : '#64748b';
+
+      const stepper = document.getElementById('mission-stepper');
+      stepper.innerHTML = stepsLabels.map((label, idx) => {
+        const cls = idx < state.stepIndex ? 'step done' : idx === state.stepIndex ? 'step current' : 'step';
+        return `<div class="${cls}"><div class="step-bar"></div><div class="step-text">${label}</div></div>`;
+      }).join('');
+    }
+
+    function renderTeams() {
+      const container = document.getElementById('teams-list');
+      container.innerHTML = state.teams.map(team => `
+        <div class="team-card">
+          <div class="team-left">
+            <div class="team-avatar">${team.avatar}</div>
+            <div>
+              <div class="team-name">${team.name}</div>
+              <div class="team-sub">${team.role} • ${team.dist}</div>
+              <span class="badge ${team.avail ? 'badge-avail' : 'badge-busy'}">
+                ${team.avail ? 'متاح للانطلاق' : 'مشغول بمهمة'}
+              </span>
+            </div>
+          </div>
+          <button type="button" class="assign-btn" ${!team.avail ? 'disabled' : ''} onclick="assignTeam(${team.id})">
+            توجيه
+          </button>
+        </div>
+      `).join('');
+    }
+
+    window.assignTeam = function(id) {
+      const team = state.teams.find(t => t.id === id);
+      if (!team || !team.avail) return;
+      state.stepIndex = 1;
+      state.etaMinutes = state.isUrgent ? 4 : 6;
+      renderMission();
+      addLog(`تم توجيه ${team.name} لبلاغ ${state.selectedIssue}`);
+      showToast(`تم توجيه ${team.name} بنجاح`);
+    };
+
+    function renderWorkshopAndLogs() {
+      const baysEl = document.getElementById('workshop-bays');
+      document.getElementById('bay-count').textContent = `${state.bays.length} سيارات بالورشة`;
+      baysEl.innerHTML = state.bays.map(bay => `
+        <div class="bay-item">
+          <div class="bay-top">
+            <span>🚗 ${bay.car}</span>
+            <span style="color: var(--primary);">${bay.progress}%</span>
+          </div>
+          <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 7px;">${bay.task}</div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${bay.progress}%;"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const logsEl = document.getElementById('logs-list');
+      logsEl.innerHTML = state.logs.slice(0, 6).map(item => `
+        <div class="log-item">
+          <span class="log-title">${item.title}</span>
+          <span class="log-time">${item.time}</span>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.issue-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.issue-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.selectedIssue = btn.dataset.issue;
+        document.getElementById('selected-issue-label').textContent = state.selectedIssue;
+      });
+    });
+
+    const priorityBtn = document.getElementById('priority-btn');
+    priorityBtn.addEventListener('click', () => {
+      state.isUrgent = !state.isUrgent;
+      priorityBtn.classList.toggle('urgent', state.isUrgent);
+      priorityBtn.textContent = state.isUrgent ? '🚨 طوارئ' : 'أولوية: عادي';
+    });
+
+    document.getElementById('dispatch-btn').addEventListener('click', () => {
+      const randomNum = Math.floor(410 + Math.random() * 80);
+      const pick = locationsPool[Math.floor(Math.random() * locationsPool.length)];
+      state.missionCode = `INQ-${randomNum}`;
+      state.missionVehicle = pick.car;
+      state.missionLoc = pick.loc;
+      state.stepIndex = 1;
+      state.etaMinutes = state.isUrgent ? 4 : 8;
+      renderMission();
+      addLog(`بلاغ جديد #${state.missionCode} (${state.selectedIssue})`);
+      showToast(`تم إرسال أقرب فريق لبلاغ #${state.missionCode}`);
+    });
+
+    document.getElementById('advance-step-btn').addEventListener('click', () => {
+      if (state.stepIndex < stepsLabels.length - 1) {
+        state.stepIndex += 1;
+        renderMission();
+        addLog(`تحديث البلاغ #${state.missionCode} إلى: ${stepsLabels[state.stepIndex]}`);
+        showToast(`الحالة الآن: ${stepsLabels[state.stepIndex]}`);
+      } else {
+        showToast('تم إغلاق البلاغ بالفعل');
+      }
+    });
+
+    document.getElementById('tow-workshop-btn').addEventListener('click', () => {
+      state.bays.unshift({
+        car: state.missionVehicle,
+        task: `سحب إنقاذ — ${state.selectedIssue}`,
+        progress: 20
+      });
+      state.stepIndex = 3;
+      renderMission();
+      renderWorkshopAndLogs();
+      addLog(`تحويل ${state.missionVehicle} للورشة للصيانة`);
+      showToast(`تم نقل ${state.missionVehicle} لقائمة الورشة`);
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+
+    setInterval(() => {
+      const pin = document.getElementById('moving-unit-pin');
+      const label = document.getElementById('moving-unit-label');
+      const speedEl = document.getElementById('tele-speed');
+      const coolantEl = document.getElementById('tele-coolant');
+      const battEl = document.getElementById('tele-batt');
+
+      const speeds = [54, 68, 74, 61];
+      const sp = speeds[Math.floor(Math.random() * speeds.length)];
+      const cool = Math.floor(86 + Math.random() * 7);
+      const batt = (13.5 + Math.random() * 0.6).toFixed(1);
+
+      speedEl.textContent = `${sp} كم/س`;
+      coolantEl.textContent = `${cool} °C`;
+      battEl.textContent = `${batt} V`;
+      label.textContent = `🚐 وحدة 01 • ${sp} كم/س`;
+
+      const tops = ['54%', '44%', '36%', '48%'];
+      const lefts = ['46%', '56%', '64%', '52%'];
+      const idx = Math.floor(Math.random() * tops.length);
+      pin.style.top = tops[idx];
+      pin.style.left = lefts[idx];
+    }, 2400);
+
+    renderMission();
+    renderTeams();
+    renderWorkshopAndLogs();
+  </script>
+</body>
+</html>
